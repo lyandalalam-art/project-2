@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Iyunga Secondary School — Student Register</title>
+<link rel="icon" href="./ed69e27b-8df0-415f-b49a-06e36e034d9b.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span style="color:var(--goldLight);font-size:22px;">&#127891;</span>
+    <div>
+      <div class="brand-title">Iyunga Secondary School</div>
+      <div class="brand-sub">STUDENT REGISTER</div>
+    </div>
+  </div>
+  <nav>
+    <button class="tab-btn active" data-tab="home">Home</button>
+    <button class="tab-btn" id="addTabBtn" data-tab="add">Add student</button>
+    <button class="tab-btn" data-tab="students">View students</button>
+  </nav>
+</header>
+
+<main>
+
+  <section id="tab-home">
+    <div class="card hero">
+      <div class="stamp"><div class="stamp-inner">IYUNGA<br/>SECONDARY<br/><span style="font-size:9px;opacity:.85;">EST. REGISTER</span></div></div>
+      <div>
+        <div class="hero-title">Welcome to the register</div>
+        <p class="hero-text">Every student admitted to Iyunga Secondary School is recorded here. Add new admissions, look up a student, or update a record — the way a class teacher would keep the school ledger, now on screen.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="heroAddBtn">+ Add a student</button>
+          <button class="btn-outline" id="heroViewBtn">View the register</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="card stat-card"><div class="stat-icon">&#128101;</div><div class="stat-value" id="statTotal">0</div><div class="stat-label">Enrolled students</div></div>
+      <div class="card stat-card"><div class="stat-icon">&#128214;</div><div class="stat-value" id="statFemale">0</div><div class="stat-label">Female students</div></div>
+      <div class="card stat-card"><div class="stat-icon">&#128214;</div><div class="stat-value" id="statMale">0</div><div class="stat-label">Male students</div></div>
+      <div class="card stat-card"><div class="stat-icon">&#127891;</div><div class="stat-value" id="statForms">4</div><div class="stat-label">Forms in session</div></div>
+    </div>
+
+    <div class="card byform">
+      <div class="byform-title">Students by form</div>
+      <div class="byform-row" id="byFormRow"></div>
+    </div>
+  </section>
+
+  <section id="tab-add" class="hidden">
+    <div class="card form-card">
+      <div class="form-title" id="formTitle">New student admission</div>
+      <div class="form-sub" id="formSub">Fill in the student's information to add them to the register.</div>
+      <form id="studentForm">
+        <div class="span-2">
+          <div class="field">
+            <span class="field-label">Full name</span>
+            <input id="f-name" placeholder="e.g. Amani Mwakalinga" />
+          </div>
+          <div class="field-error hidden" id="err-name">Enter the student's full name.</div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Form</span>
+          <select id="f-form">
+            <option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Stream</span>
+          <select id="f-stream"><option>A</option><option>B</option><option>C</option></select>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Gender</span>
+          <select id="f-gender"><option>Male</option><option>Female</option></select>
+        </div>
+
+        <div>
+          <div class="field">
+            <span class="field-label">Parent / guardian</span>
+            <input id="f-guardian" placeholder="e.g. Grace Mwakalinga" />
+          </div>
+          <div class="field-error hidden" id="err-guardian">Enter a parent or guardian name.</div>
+        </div>
+
+        <div class="span-2">
+          <div class="field">
+            <span class="field-label">Guardian phone</span>
+            <input id="f-phone" placeholder="e.g. 0754 112 233" />
+          </div>
+          <div class="field-error hidden" id="err-phone">Enter a contact phone number.</div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="submitBtn">&#10003; Add to register</button>
+          <button type="button" class="btn-ghost hidden" id="cancelEditBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="tab-students" class="hidden">
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">&#128269;</span>
+        <input id="searchInput" placeholder="Search by name or ID" />
+      </div>
+      <select id="formFilter">
+        <option>All</option><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option>
+      </select>
+      <div class="count-label" id="countLabel">0 of 0 students</div>
+      <button class="btn-primary" id="listAddBtn">+ Add student</button>
+    </div>
+
+    <div class="card table-card">
+      <table>
+        <thead>
+          <tr>
+            <th class="mono">ID</th><th>Name</th><th>Form</th><th>Stream</th>
+            <th>Gender</th><th>Guardian</th><th>Phone</th><th style="text-align:right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentsBody"></tbody>
+      </table>
+      <div class="empty-row hidden" id="emptyRow">No students match your search.</div>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal-overlay hidden" id="deleteModal">
+  <div class="modal">
+    <div class="modal-title" id="deleteModalTitle">Remove student?</div>
+    <p class="modal-text">This deletes the record from the register. This can't be undone.</p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="cancelDeleteBtn">Cancel</button>
+      <button class="btn-danger" id="confirmDeleteBtn">Remove</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
